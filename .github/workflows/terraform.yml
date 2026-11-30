@@ -11,9 +11,15 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        provider:
+          - aws
+          - azure
+
     defaults:
       run:
-        working-directory: terraform/clouds/aws/environments/dev
+        working-directory: terraform/clouds/${{ matrix.provider }}/environments/dev
 
     steps:
 
@@ -28,7 +34,7 @@ jobs:
       #################################
 
       - name: Terraform Format Check
-        working-directory: terraform
+        working-directory: terraform/clouds/${{ matrix.provider }}
         run: terraform fmt -check -recursive
 
       - name: Terraform Init
@@ -63,7 +69,7 @@ jobs:
       - name: Checkov Run Scan
         uses: bridgecrewio/checkov-action@master
         with:
-          directory: terraform/clouds/aws
+          directory: terraform/clouds/${{ matrix.provider }}
           framework: terraform
           quiet: true
           soft_fail: true

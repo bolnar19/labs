@@ -3,9 +3,11 @@
 set -e
 
 # Paths
-TERRAFORM_ROOT="../clouds"
-ENVIRONMENT="${1:-dev}"
-AWS_ENV="../clouds/aws/environments/${ENVIRONMENT}"
+CLOUD_NAME="${1:-aws}"
+ENVIRONMENT="${2:-dev}"
+
+CLOUD_ROOT="../clouds/${CLOUD_NAME}"
+CLOUD_ENV="${CLOUD_ROOT}/environments/${ENVIRONMENT}"
 
 # Colors
 GREEN='\033[0;32m'
@@ -33,26 +35,38 @@ run_step() {
 }
 
 # Start
+if [ ! -d "$CLOUD_ENV" ]; then
+
+    echo
+    echo -e "${RED}ERROR:${NC} Environment not found"
+    echo "Path: $CLOUD_ENV"
+
+    exit 1
+
+fi
+
 cd "$(dirname "$0")"
 
 echo
 echo -e "${BLUE}====================================================${NC}"
 echo -e "${BLUE}Terraform Validation Pipeline${NC}"
-echo "Terraform root : $(realpath $TERRAFORM_ROOT)"
-echo "Environment    : $ENVIRONMENT"
+echo "Terraform root : $(realpath $CLOUD_ROOT)"
+echo "Cloud provider : ${CLOUD_NAME}"
+echo "Environment    : ${ENVIRONMENT}"
+echo "Terraform path : ${CLOUD_ENV}"
 echo -e "${BLUE}====================================================${NC}"
 
 # Format
 run_step \
   "Terraform Format Check" \
-  "terraform fmt -check -recursive -diff ${TERRAFORM_ROOT} || true"
+  "terraform fmt -check -recursive -diff ${CLOUD_ROOT} || true"
 
 run_step \
   "Terraform Format Applying" \
-  "terraform fmt -recursive ${TERRAFORM_ROOT}"
+  "terraform fmt -recursive ${CLOUD_ROOT}"
 
-# AWS env
-cd "$AWS_ENV"
+# Cloud env
+cd "$CLOUD_ENV"
 
 echo
 echo -e "${BLUE}====================================================${NC}"
