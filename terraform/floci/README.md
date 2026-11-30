@@ -15,10 +15,25 @@ Laboratorio para aprovisionamiento de recursos utilizando **Floci** y **Terrafor
 
 Para que Terraform confíe en el certificado autofirmado utilizado por Floci Azure, copie el certificado al almacén de confianza del sistema:
 
+**Fuente:** https://floci.io/floci-az/terraform
+
+* Linux
 ```bash
+# Debian / Ubuntu
+cp data/tls/floci-az-selfsigned-ca.crt /usr/local/share/ca-certificates/ 
+update-ca-certificates
+
+# Other distributions
 cp data/tls/floci-az-selfsigned-ca.crt /etc/pki/ca-trust/source/anchors/
-update-ca-trust
+update-ca-trust 
 ```
+
+* Windows
+```powershell
+# Windows
+certutil -addstore -f ROOT floci-az-selfsigned-ca.crt
+```
+
 
 # Iniciar servicios con docker-compose
 

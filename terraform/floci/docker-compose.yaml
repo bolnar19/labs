@@ -4,7 +4,7 @@ services:
 
   # https://github.com/floci-io/floci/releases
   floci-aws:
-    image: floci/floci:2.5.0
+    image: floci/floci:2.6.0
     container_name: floci-aws
     ports:
       - "4566:4566"
@@ -19,7 +19,7 @@ services:
 
   # https://github.com/floci-io/floci-az/releases
   floci-az:
-    image: floci/floci-az:0.17.0
+    image: floci/floci-az:0.18.0
     container_name: floci-az
     ports:
       - "4577:4577"
@@ -38,7 +38,7 @@ services:
 
   # https://github.com/floci-io/floci-gcp/releases
   floci-gcp:
-    image: floci/floci-gcp:0.13.0
+    image: floci/floci-gcp:0.14.0
     container_name: floci-gcp
     ports:
       - "4588:4588"
@@ -49,7 +49,7 @@ services:
 
   # https://github.com/floci-io/floci-oci/releases
   floci-oci:
-    image: floci/floci-oci:0.7.0
+    image: floci/floci-oci:0.8.0
     container_name: floci-oci
     ports:
       - "4599:4599"
@@ -61,7 +61,7 @@ services:
 
   # https://github.com/floci-io/floci-ui/releases
   floci-ui:
-    image: floci/floci-ui:0.7.0
+    image: floci/floci-ui:0.9.0
     container_name: floci-ui
     ports:
       - "4500:4500"
