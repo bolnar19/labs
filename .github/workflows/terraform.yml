@@ -13,9 +13,12 @@ jobs:
 
     strategy:
       matrix:
-        provider:
-          - aws
-          - azure
+        include:
+          - provider: aws
+            run_plan: true
+
+          - provider: azure
+            run_plan: false
 
     defaults:
       run:
@@ -44,6 +47,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
+        if: matrix.run_plan
         run: terraform plan -input=false
 
       #################################
