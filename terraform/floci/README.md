@@ -17,6 +17,12 @@ Para que Terraform confíe en el certificado autofirmado utilizado por Floci Azu
 
 **Fuente:** https://floci.io/floci-az/terraform
 
+
+* Download CA cert
+```bash
+curl -sf http://localhost:4577/_floci/tls-cert -o floci-az-selfsigned-ca.crt
+```
+
 * Linux
 ```bash
 # Debian / Ubuntu
