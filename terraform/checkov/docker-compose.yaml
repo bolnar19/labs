@@ -1,0 +1,12 @@
+services:
+  checkov:
+    #image: bridgecrew/checkov:3.4.14
+    image: bridgecrew/checkov:latest
+    volumes:
+      - ../:/workspace
+    working_dir: /workspace
+    command:
+      - -d
+      - /workspace/clouds
+      - --framework
+      - terraform
