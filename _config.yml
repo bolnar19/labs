@@ -13,8 +13,8 @@ relative_links:
   enabled: true
   collections: true
 include:
-  #- "**/*.md"
-  - README.md
+  - "**/*.md"
+  #- README.md
   #- docker/README.md
   #- terraform/README.md
   #- terraform/checkov/README.md
