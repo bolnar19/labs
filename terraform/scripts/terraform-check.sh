@@ -2,6 +2,8 @@
 
 set -e
 
+START_ALL=$(date +%s)
+
 # Paths
 CLOUD_NAME="${1:-aws}"
 ENVIRONMENT="${2:-dev}"
@@ -23,9 +25,10 @@ run_step() {
     COMMAND="$2"
 
     echo
+    echo
     echo -e "${BLUE}====================================================${NC}"
     echo -e "${YELLOW}[STEP]${NC} $STEP_NAME"
-    echo -e "${YELLOW}[CMD ]${NC} $COMMAND"
+    echo -e "${BLUE}[CMD ]${NC} $COMMAND"
 
     START=$(date +%s)
     eval "$COMMAND"
@@ -48,13 +51,15 @@ fi
 cd "$(dirname "$0")"
 
 echo
-echo -e "${BLUE}====================================================${NC}"
-echo -e "${BLUE}Terraform Validation Pipeline${NC}"
+echo -e "${GREEN}#####################################################################${NC}"
+echo
+echo -e "${GREEN}Terraform Validation Pipeline${NC}"
 echo "Terraform root : $(realpath $CLOUD_ROOT)"
 echo "Cloud provider : ${CLOUD_NAME}"
 echo "Environment    : ${ENVIRONMENT}"
 echo "Terraform path : ${CLOUD_ENV}"
-echo -e "${BLUE}====================================================${NC}"
+echo
+echo -e "${GREEN}#####################################################################${NC}"
 
 # Format
 run_step \
@@ -66,13 +71,7 @@ run_step \
   "terraform fmt -recursive ${CLOUD_ROOT}"
 
 # Cloud env
-cd "$CLOUD_ENV"
-
-echo
-echo -e "${BLUE}====================================================${NC}"
-echo -e "${BLUE}Terraform execution directory:${NC}"
-pwd
-echo -e "${BLUE}====================================================${NC}"
+cd "${CLOUD_ENV}"
 
 # Validation
 run_step \
@@ -87,8 +86,22 @@ run_step \
   "Terraform Plan" \
   "terraform plan -input=false"
 
+
+# TFLint
+run_step \
+  "TFLint Scan" \
+  "docker run --rm -v $(realpath ../../..):/workspace -w /workspace/clouds/${CLOUD_NAME}/environments/${ENVIRONMENT} ghcr.io/terraform-linters/tflint:latest"
+
+
+# checkov
+run_step \
+  "Checkov Scan" \
+  "docker run --rm -v $(realpath ../../..):/workspace bridgecrew/checkov:latest -d /workspace/${CLOUD_NAME} --framework terraform --compact || true"
+
+END_ALL=$(date +%s)
+
 # Summary
 echo
-echo -e "${GREEN}====================================================${NC}"
-echo -e "${GREEN}Validation completed successfully${NC}"
-echo -e "${GREEN}====================================================${NC}"
+echo -e "${GREEN}####################################################${NC}"
+echo -e "${GREEN}Validation completed ($((END_ALL - START_ALL))s) ${NC}"
+echo -e "${GREEN}####################################################${NC}"
