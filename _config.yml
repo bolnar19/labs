@@ -1,8 +1,10 @@
 title: Labs Repository
 description: Personal DevOps, Cloud and Infrastructure Labs
-#theme: jekyll-theme-cayman
-theme: jekyll-theme-midnight
-#theme: jekyll-theme-slate
+
+# All themes https://github.com/orgs/pages-themes/repositories and show exmaple https://pages-themes.github.io/midnight/
+
+#theme: jekyll-theme-midnight
+theme: jekyll-theme-hacker
 
 markdown: GFM
 plugins:
