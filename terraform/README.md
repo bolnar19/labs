@@ -15,6 +15,25 @@ Un proyecto de Terraform suele estar compuesto por varios archivos `.tf`, cada u
 * **Terraform modules:** https://github.com/terraform-aws-modules
 * **Brainboard (visual infra):** https://app.brainboard.co
 
+## Tipos de comandos y sus validaciones
+
+```bash
+# formato
+terraform fmt
+
+# sintaxis
+terraform validate
+
+# calidad Terraform
+tflint
+
+# seguridad y compliance
+checkov
+
+# resultado final
+terraform plan
+```
+
 ## Terraform comands
 
 ```bash
@@ -39,7 +58,6 @@ terraform destroy
 
 # Actualiza el lock file .terraform.lock.hcl
 terraform init -upgrade
-
 ```
 
 ## Limpieza
@@ -47,6 +65,4 @@ terraform init -upgrade
 ```bash
 # Limpieza archivos terraform
 rm -rf .terraform* terraform.tfstate terraform.tfstate.backup
-
 ```
-
