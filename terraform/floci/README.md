@@ -62,6 +62,16 @@ docker compose logs -f
 ## UI Web
 - floci-ui: http://localhost:4500  
 
+# Check services Azure
+```bash
+# Check all services
+curl -k https://localhost:4577/subscriptions/00000000-0000-0000-0000-000000000001/providers -s | jq
+curl -k https://localhost:4577/subscriptions/00000000-0000-0000-0000-000000000001/providers -s | jq -r '.value[].namespace'
+
+# Check specific services
+curl -k https://localhost:4577/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.Storage -s | jq
+
+```
 
 ---
 

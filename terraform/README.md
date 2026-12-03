@@ -14,6 +14,7 @@ Un proyecto de Terraform suele estar compuesto por varios archivos `.tf`, cada u
 * **Hashicorp docs git:** https://github.com/hashicorp/terraform-provider-aws/tree/main/examples
 * **Terraform modules:** https://github.com/terraform-aws-modules
 * **Brainboard (visual infra):** https://app.brainboard.co
+* **Terraform providers:** https://registry.terraform.io/browse/providers
 
 ## Tipos de comandos y sus validaciones
 
