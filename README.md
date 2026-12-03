@@ -20,7 +20,6 @@ This repository contains personal labs, examples and documentation, etc.
 |  [`docker-compose.yml`](.github/workflows/docker-compose.yml)  |  ![Docker](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/docker-compose.yml)           |
 |  [`kubernetes.yml`](.github/workflows/kubernetes.yml)          |  ![Kubernetes](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/kubernetes.yml)           |
 |  [`terraform.yml`](.github/workflows/terraform.yml)            |  ![Terraform](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/terraform.yml)             |
-|  [`terraform.yml`](.github/workflows/terraform.yml)            |  ![Terraform](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/terraform.yml)             |
 
 
 # Labs stack
