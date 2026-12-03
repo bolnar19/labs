@@ -2,15 +2,25 @@
 
 This repository contains personal labs, examples and documentation, etc.
 
-# Info
+[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-blue?logo=github)](https://bolnar19.github.io/labs/)
 
+# Project Metrics
+![GitHub last commit](https://img.shields.io/github/last-commit/bolnar19/labs)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/m/bolnar19/labs)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/bolnar19/labs)
+![GitHub repo size](https://img.shields.io/github/repo-size/bolnar19/labs)
+![GitHub language count](https://img.shields.io/github/languages/count/bolnar19/labs)
+![GitHub top language](https://img.shields.io/github/languages/top/bolnar19/labs)
+![Visitor Count](https://visitor-badge.laobi.icu/badge?page_id=bolnar19.labs)
 
-|  Technology                                                    |  GitHub Actions Status                                                                              |
+
+|  Workflow / Deployment                                         |  GitHub Actions Status                                                                                       |
 |-|-|
-|  [`docker-compose.yml`](.github/workflows/docker-compose.yml)  |  ![Docker](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/docker-compose.yml)  |
-|  [`kubernetes.yml`](.github/workflows/kubernetes.yml)          |  ![Kubernetes](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/kubernetes.yml)  |
-|  [`terraform.yml`](.github/workflows/terraform.yml)            |  ![Terraform](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/terraform.yml)    |
+|  [`GitHub Pages`](https://bolnar19.github.io/labs/)            | [![pages-build-deployment](https://github.com/bolnar19/labs/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/bolnar19/labs/actions/workflows/pages/pages-build-deployment) ![GitHub Pages deployment](https://img.shields.io/github/deployments/bolnar19/labs/github-pages?label=Deployment) |
+|  [`docker-compose.yml`](.github/workflows/docker-compose.yml)  |  ![Docker](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/docker-compose.yml)           |
+|  [`kubernetes.yml`](.github/workflows/kubernetes.yml)          |  ![Kubernetes](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/kubernetes.yml)           |
+|  [`terraform.yml`](.github/workflows/terraform.yml)            |  ![Terraform](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/terraform.yml)             |
+|  [`terraform.yml`](.github/workflows/terraform.yml)            |  ![Terraform](https://img.shields.io/github/actions/workflow/status/bolnar19/labs/terraform.yml)             |
 
 
 # Labs stack
