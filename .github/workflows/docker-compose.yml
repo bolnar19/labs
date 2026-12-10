@@ -11,22 +11,17 @@ env:
 jobs:
   test-docker-compose:
     runs-on: ubuntu-latest
-    services:
-      docker:
-        image: docker:20.10.9
-        options: --privileged
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install Docker Compose
+      - name: Docker versions
         run: |
-          apt-get update || sudo apt-get update
-          apt-get install -y docker-compose || sudo apt-get install -y docker-compose
-          docker-compose -v
+          docker version
+          docker compose version
 
-      - name: Run every Docker-compose
+      - name: Run every Docker Compose
         id: compose_files
         run: |
           pwd; ls -ltrha . */
@@ -35,7 +30,7 @@ jobs:
             if [[ "$file" != *"acr-test-github-actions-locally"* ]]; then
             echo -e "\n\n\nExecuting $file "
             ls -ltrha $file
-            docker-compose -f $file up -d
+            docker compose -f $file up -d
             sleep 5
             docker ps -a
             fi
