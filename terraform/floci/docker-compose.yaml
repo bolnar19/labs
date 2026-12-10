@@ -61,7 +61,7 @@ services:
 
   # https://github.com/floci-io/floci-ui/releases
   floci-ui:
-    image: floci/floci-ui:0.9.0
+    image: floci/floci-ui:0.10.0
     container_name: floci-ui
     ports:
       - "4500:4500"
