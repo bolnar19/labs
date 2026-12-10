@@ -93,4 +93,3 @@ docker logs locust_worker logs -f --tail 10
 wget "http://localhost:8089/stats/report?download=1&theme=dark" -O reporte_locust_$(date +"%Y-%m-%d_%H-%M").html
 
 ```
-

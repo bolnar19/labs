@@ -28,11 +28,19 @@ jobs:
           docker ps -a
           for file in ${COMPOSE_DIR}/*/docker-compose.y*; do
             if [[ "$file" != *"acr-test-github-actions-locally"* ]]; then
-            echo -e "\n\n\nExecuting $file "
-            ls -ltrha $file
-            docker compose -f $file up -d
-            sleep 5
-            docker ps -a
+
+              compose_dir=$(dirname "$file")
+          
+              echo -e "\n\n\nExecuting $file "
+              ls -ltrha $file
+          
+              (
+                cd "$compose_dir"
+                docker compose up -d
+                sleep 5
+                docker ps -a
+              )
+
             fi
           done
 
